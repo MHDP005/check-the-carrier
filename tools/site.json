@@ -100,6 +100,14 @@
       "blurb": "Council garden bin prices from £55, free tips, and soil and knotweed rules.",
       "icon": "i-leaf",
       "image": "garden-compost-bins"
+    },
+    {
+      "path": "guides/plasterboard.html",
+      "name": "Plasterboard",
+      "card_title": "Plasterboard: how to get rid of it",
+      "blurb": "Why it’s kept separate, tip charges from £1.60 per 25 litres, and skip bag rules.",
+      "icon": "i-layers",
+      "image": "plasterboard-offcuts"
     }
   ],
   "images": {
@@ -267,6 +275,20 @@
       "widths": [
         640,
         1024
+      ],
+      "ratio": "3:2"
+    },
+    "plasterboard-offcuts": {
+      "alt": "Off-cuts of plasterboard stacked on a wooden floor, with a roll of jointing tape and plastering knives on top",
+      "author": "Timothyjosephwood",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Drywall_and_tools.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
       ],
       "ratio": "3:2"
     }
