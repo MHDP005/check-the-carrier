@@ -4,7 +4,7 @@ Version one of an independent UK directory for licensed skip hire, skip bags and
 
 Built as a static HTML/CSS site. One small Python script (`tools/build_site.py`, standard library only) keeps the shared header, nav, footer, home-page cards, sitemap and approved partner CTAs in sync.
 
-Approved referral partners live in `tools/site.json` under `"partners"`. GRIDCO is approved for the North East of England only (region `north-east`: Northumberland, Tyne and Wear, County Durham and Teesside). There is no North East area page yet, so no GRIDCO link is shown on the live pages. When one is added, set `"region": "north-east"` and the build fills the disclosed GRIDCO CTA. Never add that link or code to the home page, guides, or areas outside the North East. Do not publish commission amounts on the site.
+Approved referral partners live in `tools/site.json` under `"partners"`. GRIDCO is approved for the North East of England only (region `north-east`: Northumberland, Tyne and Wear, County Durham and Teesside). The first North East page is `/areas/newcastle.html` (region `north-east`), so the build fills the disclosed GRIDCO CTA there and nowhere else. Any further North East page needs `"region": "north-east"` for the same. Never add that link or code to the home page, guides, or areas outside the North East. Do not publish commission amounts on the site.
 
 ## Pages
 
@@ -22,6 +22,7 @@ Approved referral partners live in `tools/site.json` under `"partners"`. GRIDCO 
 - `/areas/staines.html` — local page for Staines-upon-Thames, Spelthorne and TW18 (listings verified 24 November 2026)
 - `/areas/uxbridge.html` — local page for Uxbridge, Hillingdon and UB8/UB10, with Hillingdon skip permits and Harefield Civic Amenity Site rules (listings verified 26 November 2026)
 - `/areas/reading.html` — local page for Reading, Caversham, Tilehurst and RG1/RG2/RG4/RG30, with Reading skip licences (and Wokingham/West Berkshire fees for border areas), Smallmead (re3) tip DIY charges and Reading bulky collections (listings verified 28 November 2026)
+- `/areas/newcastle.html` — first North East page: Newcastle upon Tyne (NE1–NE7, NE13, NE15), with Newcastle’s £40 skip permit and permit terms, Gateshead permit fees, what Brunswick, Byker and Walbottle tips accept (and the van/WasteBot rule), Newcastle bulky collection prices, and the disclosed GRIDCO referral box filled by the build (listings verified 30 November 2026)
 - `/credits.html` — photo credits and licences (generated from `tools/site.json`)
 
 ## Preview locally
