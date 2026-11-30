@@ -2,7 +2,9 @@
 
 Version one of an independent UK directory for licensed skip hire, skip bags and junk/man-and-van removal.
 
-Built as a static HTML/CSS site. No live affiliate links. One small Python script (`tools/build_site.py`, standard library only) keeps the shared header, nav, footer, home-page cards and sitemap in sync.
+Built as a static HTML/CSS site. One small Python script (`tools/build_site.py`, standard library only) keeps the shared header, nav, footer, home-page cards, sitemap and approved partner CTAs in sync.
+
+Approved referral partners live in `tools/site.json` under `"partners"`. GRIDCO is approved for the North East of England only (region `north-east`: Northumberland, Tyne and Wear, County Durham and Teesside). There is no North East area page yet, so no GRIDCO link is shown on the live pages. When one is added, set `"region": "north-east"` and the build fills the disclosed GRIDCO CTA. Never add that link or code to the home page, guides, or areas outside the North East. Do not publish commission amounts on the site.
 
 ## Pages
 
@@ -43,8 +45,8 @@ Local listings were verified on 19 November 2026 against the Environment Agency 
 ## Publishing a new page (nightly routine)
 
 1. **Copy a template**: `tools/templates/area-page.html` → `areas/<town>.html`, or `tools/templates/guide-page.html` → `guides/<slug>.html`. Replace every `{{...}}` placeholder and delete the template comment at the top. Leave `<!-- SITE HEADER --><!-- /SITE HEADER -->` and the `<!-- SITE FOOTER -->` block in place: the build fills them. Only edit the `<div class="disclosure">` text inside the footer (council names, "Last reviewed" date).
-2. **Register the page in `tools/site.json`**: add an object to `"areas"` (`path`, `name` for the nav, `card_title`, `blurb` of under 90 characters, `postcodes`, `image` or `null`) or to `"guides"` (`path`, `name`, `card_title`, `blurb`, `icon` from `assets/icons.svg`, `image` or `null`). That one entry adds the page to the nav, footer, home-page cards and area picker on every page.
-3. **Build and validate**: `python3 tools/build_site.py`. It rewrites the shared chrome on all pages, regenerates `sitemap.xml`, and exits non-zero on invalid JSON-LD, a missing canonical, a missing `AFFILIATE CTA SLOT`, a broken local link or a missing image. Fix any error before committing. `python3 tools/build_site.py --check` validates without writing.
+2. **Register the page in `tools/site.json`**: add an object to `"areas"` (`path`, `name` for the nav, `card_title`, `blurb` of under 90 characters, `postcodes`, `region`, `image` or `null`) or to `"guides"` (`path`, `name`, `card_title`, `blurb`, `icon` from `assets/icons.svg`, `image` or `null`). Area `region` values in use are `berkshire`, `surrey`, `greater-london` and, for a future North East page, `north-east`. That one entry adds the page to the nav, footer, home-page cards and area picker on every page, and is what matches a partner CTA.
+3. **Build and validate**: `python3 tools/build_site.py`. It rewrites the shared chrome on all pages, fills a matching approved partner CTA, refreshes the affiliate disclosure, regenerates `sitemap.xml`, and exits non-zero on invalid JSON-LD, a missing canonical, a missing `AFFILIATE CTA SLOT`, a partner link on the wrong page, a broken local link or a missing image. Fix any error before committing. `python3 tools/build_site.py --check` validates without writing.
 4. Commit and push. (`python3 tools/build_sitemap.py` still works on its own, but `build_site.py` already runs it.)
 
 ### Writing style for every page
@@ -55,7 +57,7 @@ Local listings were verified on 19 November 2026 against the Environment Agency 
 - Two-column "situation / what the council says" tables become fact cards (`.fact-cards-block`). Wider comparison tables use `<table class="stack">` with `data-label` on each `<td>`.
 - Carrier listings are `.listing` cards with the green `badge-licence` ("Licence checked D Mon YYYY"), a one-sentence `.teaser`, prices and detail in a collapsed `details.more`, the registration line in `p.reg`, and the two buttons.
 - Keep every fact and every source; collapse, don't delete. Sources go in `<details class="sources-box">` at the end, with the count in the summary.
-- Keep the `AFFILIATE CTA SLOT` comment and `aside.cta-placeholder` on every page. No live affiliate links until a deal is agreed and disclosed.
+- Keep the `AFFILIATE CTA SLOT` comment and `aside.cta-placeholder` on every new page. If the area's `region` matches an approved partner in `tools/site.json`, `tools/build_site.py` replaces the placeholder with a live, disclosed referral CTA. Leave that to the build; do not add partner links by hand. GRIDCO is North East only. Do not mention commission amounts on the public site.
 
 ## Design system
 
@@ -74,10 +76,18 @@ All styles are in `assets/styles.css` (mobile-first, one font: Nunito). Icons ar
 | Checklist | `ol.steps` (numbered) or `ul.checklist` (ticks) |
 | Skip sizes | `div.size-grid > div.size-card` (inline SVG skip, `p.size-bags`, `p.size-heavy.yes/.no`) |
 | Carrier card | `div.listings > article.listing` (see template) |
-| Affiliate slot | `<!-- AFFILIATE CTA SLOT: … -->` + `aside.cta-placeholder` |
+| Affiliate slot | `<!-- AFFILIATE CTA SLOT: … -->` + `aside.cta-placeholder`, or `aside.cta-offer` when the build has filled a live partner CTA |
 | Sources | `details.sources-box` |
 
 Generated blocks (do not edit by hand): `<!-- GENERATED:area-cards -->`, `area-options`, `area-links`, `guide-cards`, `photo-credits`, plus the `SITE HEADER` and `SITE FOOTER` blocks.
+
+## Partners
+
+Approved partners are listed in `tools/site.json` under `"partners"`. The build only puts a partner CTA on an area page whose `"region"` is in that partner's `"coverage"`.
+
+| Partner | Region | Customer link | Referral code | Notes |
+| --- | --- | --- | --- | --- |
+| GRIDCO | `north-east` | [Contact GRIDCO](https://gridcowastemanagement.com/contact) | `GRID005` | Covers Northumberland, Tyne and Wear, County Durham and Teesside. Customers mention the code when they get in touch. The partner introduction URL (`https://gridcowastemanagement.com/partners#referral`, fallback `/partners`) and [referral terms](https://gridcowastemanagement.com/partners/terms) are stored in `site.json` for the site owner; do not send householders to the partners rewards page, and do not publish commission amounts. |
 
 ## Photos
 

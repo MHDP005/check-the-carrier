@@ -11,12 +11,20 @@ What it does, for every *.html page outside tools/, assets/ and screenshots/:
     with the shared footer, keeping the page's own <div class="disclosure"> text;
   * fills any <!-- GENERATED:name --> ... <!-- /GENERATED:name --> block
     (area-cards, area-options, area-links, guide-cards, photo-credits);
-  * validates JSON-LD, canonical URLs, local links/images and the
-    AFFILIATE CTA SLOT comments, and fails loudly if something is wrong;
+  * fills the AFFILIATE CTA SLOT on area pages whose "region" matches an
+    approved partner in tools/site.json (for example GRIDCO in the North East);
+  * updates the affiliate disclosure paragraph when a live referral link is
+    present, and keeps the "no live affiliate links on this page" wording off
+    those pages;
+  * validates JSON-LD, canonical URLs, local links/images, AFFILIATE CTA SLOT
+    comments, and that partner codes and URLs only appear on pages in that
+    partner's coverage area, and fails loudly if something is wrong;
   * regenerates sitemap.xml via tools/build_sitemap.py.
 
 To add a page: copy tools/templates/area-page.html or guide-page.html, add an
-entry to "areas" or "guides" in tools/site.json, then run this script.
+entry to "areas" or "guides" in tools/site.json (area pages need a "region"),
+then run this script. The build fills a matching partner CTA; do not add one
+by hand, and never use a partner outside its coverage area.
 """
 from __future__ import annotations
 
@@ -32,8 +40,18 @@ SITE = json.loads((ROOT / "tools" / "site.json").read_text(encoding="utf-8"))
 FONT_LINK = '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">'
 DEFAULT_DISCLOSURE = """
         <p>This site is not affiliated with the Environment Agency, Defra, any council or any waste company. Listings are a starting point, not a recommendation or guarantee. Always check a carrier yourself on the official register before you hire them. Registrations can expire or change.</p>
-        <p><strong>Affiliate disclosure.</strong> Some links on this site may in future be affiliate or referral links. If that happens and we earn a commission, it should not change the price you pay. We will mark those links clearly. There are no live affiliate links on this version of the site.</p>
+        <p><strong>Affiliate disclosure.</strong> Some links on this site may be affiliate or referral links. If we earn a commission, it should not change the price you pay. We mark those links clearly.</p>
       """
+
+AFFILIATE_DISCLOSURE_RE = re.compile(r'<p><strong>Affiliate disclosure\.</strong>.*?</p>', re.S)
+AFFILIATE_BLOCK_RE = re.compile(
+    r'(<!-- AFFILIATE CTA SLOT:.*?-->)(\s*)(<aside class="cta-(?:placeholder|offer)"[^>]*>.*?</aside>)',
+    re.S,
+)
+PARTNER_REQUIRED = (
+    "id", "name", "status", "coverage", "coverage_label", "coverage_detail",
+    "referral_code", "customer_url", "cta_heading", "cta_button",
+)
 
 BRAND_SVG = """<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <rect width="64" height="64" rx="16" fill="#17694b"/>
@@ -222,12 +240,123 @@ def iter_pages() -> list[Path]:
     return sorted(pages)
 
 
+def approved_partners() -> list[dict]:
+    return [p for p in SITE.get("partners", []) if p.get("status") == "approved"]
+
+
+def area_by_path(path: str) -> dict | None:
+    for a in SITE.get("areas", []):
+        if a["path"] == path:
+            return a
+    return None
+
+
+def partners_for_page(rel: Path) -> list[dict]:
+    """Approved partners whose coverage includes this area page's region. None on home or guides."""
+    area = area_by_path(rel.as_posix())
+    if not area:
+        return []
+    region = area.get("region")
+    return [p for p in approved_partners() if region in p.get("coverage", [])]
+
+
+def default_placeholder(rel: Path) -> str:
+    area = area_by_path(rel.as_posix())
+    if area:
+        place = area.get("card_title") or area.get("name") or "this area"
+        return (f'<aside class="cta-placeholder">\n'
+                f'<p>A {html.escape(place)} quote or referral block may be added here later. '
+                f'This slot has no affiliate link yet.</p>\n'
+                f'</aside>')
+    return ('<aside class="cta-placeholder">\n'
+            '<p>A quote or booking block may be added here later. This slot has no affiliate link yet.</p>\n'
+            '</aside>')
+
+
+def partner_cta(partner: dict, prefix: str) -> str:
+    name = esc(partner["name"])
+    code = esc(partner["referral_code"])
+    url = esc(partner["customer_url"])
+    heading = esc(partner["cta_heading"])
+    button = esc(partner["cta_button"])
+    label = esc(partner["coverage_label"])
+    detail = esc(partner["coverage_detail"])
+    terms = partner.get("terms_url")
+    terms_bit = f' <a href="{esc(terms)}">Referral terms</a>.' if terms else ""
+    return (
+        f'<aside class="cta-offer" data-partner="{esc(partner["id"])}">\n'
+        f'  <p class="cta-offer-title">{icon("i-truck", prefix)} {heading}</p>\n'
+        f'  <p>{name} arranges skip hire and rubbish clearance in {label}, including {detail}. '
+        f'Mention code <strong>{code}</strong> when you contact them, so they know you found them here.</p>\n'
+        f'  <p class="btn-row"><a class="btn btn-primary" href="{url}" rel="sponsored noopener">{button}</a></p>\n'
+        f'  <p class="fine">This is a referral link. If you book and mention that code, we may earn a small fee. '
+        f'It should not change the price you pay.{terms_bit}</p>\n'
+        f'</aside>'
+    )
+
+
+def fill_affiliate_slot(rel: Path, text: str, prefix: str) -> str:
+    partners = partners_for_page(rel)
+    if partners:
+        cta = "\n".join(partner_cta(p, prefix) for p in partners)
+        def repl(m, cta=cta):
+            return m.group(1) + "\n        " + cta
+        new, n = AFFILIATE_BLOCK_RE.subn(repl, text, count=1)
+        return new if n else text
+    def restore(m):
+        aside = m.group(3)
+        if 'class="cta-offer"' in aside or "data-partner=" in aside:
+            return m.group(1) + m.group(2) + default_placeholder(rel)
+        return m.group(0)
+    return AFFILIATE_BLOCK_RE.sub(restore, text, count=1)
+
+
+def affiliate_disclosure_html(rel: Path) -> str:
+    partners = partners_for_page(rel)
+    extra = ""
+    if partners:
+        names = " and ".join(p["name"] for p in partners)
+        extra = f" The {html.escape(names)} link on this page is a referral link."
+    return (
+        "<p><strong>Affiliate disclosure.</strong> Some links on this site may be "
+        "affiliate or referral links. If we earn a commission, it should not change "
+        f"the price you pay. We mark those links clearly.{extra}</p>"
+    )
+
+
+def refresh_disclosure(rel: Path, disclosure: str) -> str:
+    block = affiliate_disclosure_html(rel)
+    if AFFILIATE_DISCLOSURE_RE.search(disclosure):
+        return AFFILIATE_DISCLOSURE_RE.sub(block, disclosure, count=1)
+    # credits.html and any short footer: add the paragraph before the copyright line if possible
+    m = re.search(r'(<p>©)', disclosure)
+    if m:
+        return disclosure[:m.start()] + block + "\n        " + disclosure[m.start():]
+    return disclosure.rstrip() + "\n        " + block + "\n      "
+
+
+def partner_appears_on_page(partner: dict, text: str) -> bool:
+    needles = [
+        partner.get("referral_code"),
+        partner.get("customer_url"),
+        partner.get("referral_url"),
+        partner.get("referral_url_fallback"),
+        partner.get("terms_url"),
+        f'data-partner="{partner["id"]}"' if partner.get("id") else None,
+    ]
+    for url in (partner.get("customer_url"), partner.get("referral_url"), partner.get("referral_url_fallback")):
+        if url and "://" in url:
+            needles.append(url.split("://", 1)[1].split("/")[0])
+    return any(n and n in text for n in needles)
+
+
 def process(rel: Path, text: str) -> str:
     prefix = "../" * (len(rel.parts) - 1)
     current = rel.as_posix()
-    # Disclosure (page-specific) from the existing footer
+    text = fill_affiliate_slot(rel, text, prefix)
+    # Disclosure (page-specific) from the existing footer, with the affiliate paragraph refreshed
     m = re.search(r'<div class="disclosure">(.*?)</div>', text, re.S)
-    disclosure = m.group(1) if m else DEFAULT_DISCLOSURE
+    disclosure = refresh_disclosure(rel, m.group(1) if m else DEFAULT_DISCLOSURE)
     # Header
     hdr = header(prefix, current)
     if "<!-- SITE HEADER" in text:
@@ -247,6 +376,26 @@ def process(rel: Path, text: str) -> str:
     text = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">', FONT_LINK, text)
     text = re.sub(r'<meta[^>]*name="theme-color"[^>]*>', '<meta name="theme-color" content="#17694b">', text)
     return text
+
+
+def validate_partners_config() -> list[str]:
+    errs = []
+    ids = []
+    for i, p in enumerate(SITE.get("partners", [])):
+        label = p.get("id") or f"partners[{i}]"
+        for key in PARTNER_REQUIRED:
+            if not p.get(key):
+                errs.append(f"tools/site.json: partner {label} is missing {key}")
+        if not isinstance(p.get("coverage", []), list):
+            errs.append(f"tools/site.json: partner {label} coverage must be a list")
+        if p.get("id"):
+            ids.append(p["id"])
+    if len(ids) != len(set(ids)):
+        errs.append("tools/site.json: partner ids must be unique")
+    for a in SITE.get("areas", []):
+        if not a.get("region"):
+            errs.append(f"tools/site.json: area {a.get('path')} is missing region")
+    return errs
 
 
 def validate(rel: Path, text: str) -> list[str]:
@@ -273,12 +422,24 @@ def validate(rel: Path, text: str) -> list[str]:
             url = part.strip().split(" ")[0]
             if not (prefix_dir / url).resolve().exists():
                 errs.append(f"{rel}: missing image {url}")
+    allowed = {p["id"] for p in partners_for_page(rel)}
+    for p in approved_partners():
+        present = partner_appears_on_page(p, text)
+        if present and p["id"] not in allowed:
+            errs.append(f"{rel}: partner {p['id']} appears on a page outside its coverage")
+        if p["id"] in allowed:
+            if p["referral_code"] not in text or p["customer_url"] not in text:
+                errs.append(f"{rel}: missing live {p['id']} referral CTA (code or customer link)")
+            if 'class="cta-placeholder"' in text and 'class="cta-offer"' not in text:
+                errs.append(f"{rel}: still has an empty affiliate placeholder but {p['id']} should fill it")
+            if "There are no live affiliate links" in text:
+                errs.append(f"{rel}: disclosure still says there are no live affiliate links")
     return errs
 
 
 def main() -> int:
     check_only = "--check" in sys.argv
-    errors = []
+    errors = validate_partners_config()
     for rel in iter_pages():
         path = ROOT / rel
         old = path.read_text(encoding="utf-8")

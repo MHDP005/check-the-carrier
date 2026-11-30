@@ -1,5 +1,5 @@
 {
-  "_readme": "Single source of truth for nav, footer, home-page cards, the area picker and photo credits. After editing, run: python3 tools/build_site.py",
+  "_readme": "Single source of truth for nav, footer, home-page cards, the area picker, photo credits and approved referral partners. Area pages need a region (berkshire, surrey, greater-london, north-east). After editing, run: python3 tools/build_site.py",
   "site_name": "Check My Skip",
   "base_url": "https://checkmyskip.co.uk",
   "areas": [
@@ -9,6 +9,7 @@
       "card_title": "Slough and Langley",
       "blurb": "6 licence-checked firms, Chalvey tip and Slough skip permits.",
       "postcodes": "SL1, SL2, SL3",
+      "region": "berkshire",
       "image": "slough"
     },
     {
@@ -17,6 +18,7 @@
       "card_title": "Windsor",
       "blurb": "5 licence-checked firms, RBWM skip licence fees and Stafferton Way tip.",
       "postcodes": "SL4",
+      "region": "berkshire",
       "image": "windsor"
     },
     {
@@ -25,6 +27,7 @@
       "card_title": "Maidenhead",
       "blurb": "5 licence-checked firms, plus what Stafferton Way tip will take.",
       "postcodes": "SL6",
+      "region": "berkshire",
       "image": "maidenhead"
     },
     {
@@ -33,6 +36,7 @@
       "card_title": "Staines-upon-Thames",
       "blurb": "5 licence-checked firms, Surrey’s £139 skip licence and Shepperton tip.",
       "postcodes": "TW18",
+      "region": "surrey",
       "image": "staines"
     },
     {
@@ -41,6 +45,7 @@
       "card_title": "Uxbridge",
       "blurb": "5 licence-checked firms, Hillingdon’s £90 permit and Harefield tip.",
       "postcodes": "UB8, UB10",
+      "region": "greater-london",
       "image": "uxbridge"
     },
     {
@@ -49,6 +54,7 @@
       "card_title": "Reading",
       "blurb": "6 licence-checked firms, Reading’s £99.50 skip licence and Smallmead tip rules.",
       "postcodes": "RG1, RG2, RG4, RG30",
+      "region": "berkshire",
       "image": "reading"
     }
   ],
@@ -292,5 +298,24 @@
       ],
       "ratio": "3:2"
     }
-  }
+  },
+  "partners": [
+    {
+      "id": "gridco",
+      "name": "GRIDCO",
+      "status": "approved",
+      "coverage": [
+        "north-east"
+      ],
+      "coverage_label": "the North East of England",
+      "coverage_detail": "Northumberland, Tyne and Wear, County Durham and Teesside",
+      "referral_code": "GRID005",
+      "customer_url": "https://gridcowastemanagement.com/contact",
+      "referral_url": "https://gridcowastemanagement.com/partners#referral",
+      "referral_url_fallback": "https://gridcowastemanagement.com/partners",
+      "terms_url": "https://gridcowastemanagement.com/partners/terms",
+      "cta_heading": "Need a skip in the North East?",
+      "cta_button": "Contact GRIDCO"
+    }
+  ]
 }
