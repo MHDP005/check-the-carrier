@@ -123,6 +123,14 @@
       "blurb": "Why it’s kept separate, tip charges from £1.60 per 25 litres, and skip bag rules.",
       "icon": "i-layers",
       "image": "plasterboard-offcuts"
+    },
+    {
+      "path": "guides/asbestos.html",
+      "name": "Asbestos",
+      "card_title": "Asbestos: how to get rid of it safely",
+      "blurb": "Why it can’t go in a skip, the HSE rules, and what local councils take.",
+      "icon": "i-shield",
+      "image": "asbestos-cement-roof"
     }
   ],
   "images": {
@@ -313,6 +321,20 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Tyne_Bridge_and_Newcastle_Quayside_-_geograph.org.uk_-_5237412.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "asbestos-cement-roof": {
+      "alt": "Close-up of an old, weathered corrugated asbestos cement roof, grey with dark lichen patches and a broken corner",
+      "author": "Harald Weber",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wellasbestdach-233-3354_IMG.JPG",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
