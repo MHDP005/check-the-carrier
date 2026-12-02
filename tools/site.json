@@ -65,6 +65,15 @@
       "postcodes": "NE1–NE7, NE13, NE15",
       "region": "north-east",
       "image": "newcastle"
+    },
+    {
+      "path": "areas/sunderland.html",
+      "name": "Sunderland",
+      "card_title": "Sunderland",
+      "blurb": "5 licence-checked firms, the £34 skip licence and free 6-item bulky collections.",
+      "postcodes": "SR1–SR6, NE37–NE38, DH4–DH5",
+      "region": "north-east",
+      "image": "sunderland"
     }
   ],
   "guides": [
@@ -335,6 +344,20 @@
       "licence": "CC BY-SA 3.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Wellasbestdach-233-3354_IMG.JPG",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "sunderland": {
+      "alt": "Traffic and a red double-decker bus crossing the green steel arch of Wearmouth Bridge in Sunderland on a cloudy day, with a church spire in the distance",
+      "author": "Chabe01",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pont_Wearmouth_Sunderland_4.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [

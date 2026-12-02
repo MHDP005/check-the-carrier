@@ -24,6 +24,7 @@ Approved referral partners live in `tools/site.json` under `"partners"`. GRIDCO 
 - `/areas/uxbridge.html` — local page for Uxbridge, Hillingdon and UB8/UB10, with Hillingdon skip permits and Harefield Civic Amenity Site rules (listings verified 26 November 2026)
 - `/areas/reading.html` — local page for Reading, Caversham, Tilehurst and RG1/RG2/RG4/RG30, with Reading skip licences (and Wokingham/West Berkshire fees for border areas), Smallmead (re3) tip DIY charges and Reading bulky collections (listings verified 28 November 2026)
 - `/areas/newcastle.html` — first North East page: Newcastle upon Tyne (NE1–NE7, NE13, NE15), with Newcastle’s £40 skip permit and permit terms, Gateshead permit fees, what Brunswick, Byker and Walbottle tips accept (and the van/WasteBot rule), Newcastle bulky collection prices, and the disclosed GRIDCO referral box filled by the build (listings verified 30 November 2026)
+- `/areas/sunderland.html` — second North East page: Sunderland, Washington, Houghton-le-Spring and Hetton-le-Hole (SR1–SR6, NE37–NE38, DH4–DH5), with Sunderland’s £34 skip licence and full fee table, Pallion and Campground tip rules (bookings, van limits, Gateshead waste permits), the free 6-item council bulky collection, and the disclosed GRIDCO referral box filled by the build (listings verified 2 December 2026)
 - `/credits.html` — photo credits and licences (generated from `tools/site.json`)
 
 ## Preview locally
