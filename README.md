@@ -17,6 +17,7 @@ Approved referral partners live in `tools/site.json` under `"partners"`. GRIDCO 
 - `/guides/garden-waste.html` — garden waste: 2026/27 council garden bin prices for Slough, RBWM, Spelthorne and Hillingdon, local tips, soil/turf DIY limits, Japanese knotweed and bonfire rules (sources checked 27 November 2026)
 - `/guides/plasterboard.html` — plasterboard: why gypsum is kept separate, Chalvey, Stafferton Way, Surrey (Shepperton), Harefield and re3 tip allowances and charges, skips, skip bags, Artex and the householder duty of care (sources checked 29 November 2026)
 - `/guides/asbestos.html` — asbestos: why it can’t go in a skip, HSE rules for householders vs licensed work, hazardous waste and consignment note basics, and what Slough (Chalvey), RBWM (Stafferton Way), Surrey (Shepperton), Hillingdon (collection), re3 and Newcastle offer (sources checked 1 December 2026)
+- `/guides/mattresses.html` — old mattresses: council bulky collection prices for Slough, RBWM, Spelthorne, Hillingdon, Reading, Newcastle and Sunderland, what Chalvey, Stafferton Way, Surrey, Newcastle and Sunderland tips say, skip/skip bag mattress charges, POPs status, charity fire-label rules and the duty of care fine (sources checked 3 December 2026)
 - `/areas/slough.html` — first local page for Slough and Langley
 - `/areas/windsor.html` — local page for Windsor (listings verified 20 November 2026)
 - `/areas/maidenhead.html` — local page for Maidenhead, Cookham and SL6 (listings verified 22 November 2026)

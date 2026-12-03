@@ -140,6 +140,14 @@
       "blurb": "Why it can’t go in a skip, the HSE rules, and what local councils take.",
       "icon": "i-shield",
       "image": "asbestos-cement-roof"
+    },
+    {
+      "path": "guides/mattresses.html",
+      "name": "Mattresses",
+      "card_title": "Old mattress: how to get rid of it",
+      "blurb": "Council collections from free to £90, which tips take them, and skip charges.",
+      "icon": "i-bed",
+      "image": "discarded-mattresses"
     }
   ],
   "images": {
@@ -358,6 +366,20 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Pont_Wearmouth_Sunderland_4.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "discarded-mattresses": {
+      "alt": "Two old, stained mattresses propped against a breeze-block wall in a shed, behind a weathered white wooden door",
+      "author": "Alan Hughes",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Discarded_mattresses_-_geograph.org.uk_-_6981901.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
