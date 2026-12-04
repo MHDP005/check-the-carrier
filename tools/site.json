@@ -74,6 +74,15 @@
       "postcodes": "SR1–SR6, NE37–NE38, DH4–DH5",
       "region": "north-east",
       "image": "sunderland"
+    },
+    {
+      "path": "areas/middlesbrough.html",
+      "name": "Middlesbrough",
+      "card_title": "Middlesbrough and Teesside",
+      "blurb": "5 licence-checked firms, the £22.40 skip licence and £24.90 bulky collections.",
+      "postcodes": "TS1–TS8",
+      "region": "north-east",
+      "image": "middlesbrough"
     }
   ],
   "guides": [
@@ -380,6 +389,20 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Discarded_mattresses_-_geograph.org.uk_-_6981901.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "middlesbrough": {
+      "alt": "The bright blue steel frame of the Tees Transporter Bridge in Middlesbrough against a clear blue sky, seen from a quiet road lined with railings",
+      "author": "Stinglehammer",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tees_Transporter_Bridge,_Middlesbrough.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
