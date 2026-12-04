@@ -19,6 +19,9 @@ What it does, for every *.html page outside tools/, assets/ and screenshots/:
   * validates JSON-LD, canonical URLs, local links/images, AFFILIATE CTA SLOT
     comments, and that partner codes and URLs only appear on pages in that
     partner's coverage area, and fails loudly if something is wrong;
+  * inserts the Cloudflare Web Analytics beacon just before </body> on every
+    page (idempotent: existing copies are replaced so a second run does not
+    duplicate it);
   * regenerates sitemap.xml via tools/build_sitemap.py.
 
 To add a page: copy tools/templates/area-page.html or guide-page.html, add an
@@ -38,6 +41,17 @@ ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", "tools", "screenshots", "assets", "node_modules"}
 SITE = json.loads((ROOT / "tools" / "site.json").read_text(encoding="utf-8"))
 FONT_LINK = '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">'
+CF_BEACON = (
+    "<!-- Cloudflare Web Analytics -->"
+    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+    "data-cf-beacon='{\"token\": \"bc46d42629ba4a1cb759eea7d9f68816\"}'></script>"
+    "<!-- End Cloudflare Web Analytics -->"
+)
+CF_BEACON_RE = re.compile(
+    r"[ \t]*<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->[ \t]*\n?",
+    re.S,
+)
+
 DEFAULT_DISCLOSURE = """
         <p>This site is not affiliated with the Environment Agency, Defra, any council or any waste company. Listings are a starting point, not a recommendation or guarantee. Always check a carrier yourself on the official register before you hire them. Registrations can expire or change.</p>
         <p><strong>Affiliate disclosure.</strong> Some links on this site may be affiliate or referral links. If we earn a commission, it should not change the price you pay. We mark those links clearly.</p>
@@ -350,6 +364,14 @@ def partner_appears_on_page(partner: dict, text: str) -> bool:
     return any(n and n in text for n in needles)
 
 
+
+def ensure_cf_beacon(text: str) -> str:
+    """Place exactly one Cloudflare Web Analytics beacon just before </body>."""
+    text = CF_BEACON_RE.sub("", text)
+    new, n = re.subn(r"</body>", CF_BEACON + "\n</body>", text, count=1, flags=re.I)
+    return new if n else text
+
+
 def process(rel: Path, text: str) -> str:
     prefix = "../" * (len(rel.parts) - 1)
     current = rel.as_posix()
@@ -375,6 +397,7 @@ def process(rel: Path, text: str) -> str:
     # Fonts: one family, swap
     text = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">', FONT_LINK, text)
     text = re.sub(r'<meta[^>]*name="theme-color"[^>]*>', '<meta name="theme-color" content="#17694b">', text)
+    text = ensure_cf_beacon(text)
     return text
 
 
@@ -408,6 +431,9 @@ def validate(rel: Path, text: str) -> list[str]:
             errs.append(f"{rel}: invalid JSON-LD ({e})")
     if 'rel="canonical"' not in text:
         errs.append(f"{rel}: missing canonical link")
+    beacons = CF_BEACON_RE.findall(text)
+    if len(beacons) != 1 or CF_BEACON not in text:
+        errs.append(f"{rel}: expected exactly one Cloudflare Web Analytics beacon, found {len(beacons)}")
     if rel.as_posix() != "credits.html" and "AFFILIATE CTA SLOT" not in text:
         errs.append(f"{rel}: no AFFILIATE CTA SLOT comment")
     if text.count("<main") != 1 or text.count("</main>") != 1:
