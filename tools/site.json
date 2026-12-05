@@ -157,6 +157,14 @@
       "blurb": "Council collections from free to £90, which tips take them, and skip charges.",
       "icon": "i-bed",
       "image": "discarded-mattresses"
+    },
+    {
+      "path": "guides/rubble-and-soil.html",
+      "name": "Rubble and soil",
+      "card_title": "Rubble, soil and hardcore: how to get rid of it",
+      "blurb": "Free tip limits in 9 council areas, charges from £3.20 a bag, and which skip to book.",
+      "icon": "i-scale",
+      "image": "concrete-rubble"
     }
   ],
   "images": {
@@ -403,6 +411,20 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Tees_Transporter_Bridge,_Middlesbrough.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "concrete-rubble": {
+      "alt": "A close-up of a pile of broken concrete blocks, crumbled mortar and sand",
+      "author": "Paul The Writer",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pile_of_Broken_Concrete_Block_Rubble.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
