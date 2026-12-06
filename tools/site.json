@@ -83,6 +83,15 @@
       "postcodes": "TS1–TS8",
       "region": "north-east",
       "image": "middlesbrough"
+    },
+    {
+      "path": "areas/durham.html",
+      "name": "Durham",
+      "card_title": "Durham and County Durham",
+      "blurb": "5 licence-checked firms, the £33 skip permit and free van permits for the tip.",
+      "postcodes": "DH1–DH3, DH6–DH9",
+      "region": "north-east",
+      "image": "durham"
     }
   ],
   "guides": [
@@ -425,6 +434,20 @@
       "licence": "CC0 1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Pile_of_Broken_Concrete_Block_Rubble.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "durham": {
+      "alt": "The towers of Durham Cathedral rising above wooded riverbanks, with the stone Old Fulling Mill and a weir on the River Wear in the foreground",
+      "author": "Les Hull",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Durham_Cathedral_and_the_River_Wear_-_geograph.org.uk_-_3848996.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
