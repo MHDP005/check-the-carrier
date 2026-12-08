@@ -92,6 +92,15 @@
       "postcodes": "DH1–DH3, DH6–DH9",
       "region": "north-east",
       "image": "durham"
+    },
+    {
+      "path": "areas/darlington.html",
+      "name": "Darlington",
+      "card_title": "Darlington",
+      "blurb": "5 licence-checked firms, the £27 skip licence and van permits for Mewburn Road tip.",
+      "postcodes": "DL1–DL3",
+      "region": "north-east",
+      "image": "darlington"
     }
   ],
   "guides": [
@@ -470,6 +479,20 @@
       "licence": "CC BY 2.0",
       "licence_url": "https://creativecommons.org/licenses/by/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Legal_Contract_%26_Signature_-_Warm_Tones.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "darlington": {
+      "alt": "Darlington’s Victorian clock tower and covered Market Hall beside a stone building with steep slate roofs, under a blue sky with white clouds",
+      "author": "Graham Robson",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Market_Hall_and_Clock_Tower,_Darlington_-_geograph.org.uk_-_5230698.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
