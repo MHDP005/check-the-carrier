@@ -191,6 +191,15 @@
       "blurb": "Who needs one, what it must say, the 2-year rule and the £600 duty of care fine.",
       "icon": "i-doc",
       "image": "signed-paperwork"
+    },
+    {
+      "path": "guides/fridges-and-electricals.html",
+      "name": "Fridges and electricals",
+      "card_title": "Old fridge, freezer or electricals: how to get rid of them",
+      "blurb": "Free shop take-back, council fridge collections from free to £55, and the 2026 backlog.",
+      "icon": "i-zap",
+      "image": "dumped-fridges",
+      "region": null
     }
   ],
   "images": {
@@ -493,6 +502,20 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Market_Hall_and_Clock_Tower,_Darlington_-_geograph.org.uk_-_5230698.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "dumped-fridges": {
+      "alt": "Three old white fridges dumped on a pavement in front of blue garage doors, one lying on its side with its cooling pipes broken open",
+      "author": "Alan Stanton",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dumped_Fridges,_Holcombe_Road_N17.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
