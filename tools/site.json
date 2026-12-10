@@ -101,6 +101,15 @@
       "postcodes": "DL1–DL3",
       "region": "north-east",
       "image": "darlington"
+    },
+    {
+      "path": "areas/stockton-on-tees.html",
+      "name": "Stockton-on-Tees",
+      "card_title": "Stockton-on-Tees, Billingham and Thornaby",
+      "blurb": "6 licence-checked firms, the £21 skip licence and Haverton Hill tip van permits.",
+      "postcodes": "TS15–TS20, TS22–TS23",
+      "region": "north-east",
+      "image": "stockton"
     }
   ],
   "guides": [
@@ -516,6 +525,20 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Dumped_Fridges,_Holcombe_Road_N17.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "stockton": {
+      "alt": "Stockton-on-Tees High Street on a cloudy day, with the stone Shambles market hall in front of the red-brick Town Hall and its white clock tower, and tall street lamps along the road",
+      "author": "Petegal-half",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:High_Street,_Stockton_on_Tees.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
