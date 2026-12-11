@@ -209,6 +209,14 @@
       "icon": "i-zap",
       "image": "dumped-fridges",
       "region": null
+    },
+    {
+      "path": "guides/paint.html",
+      "name": "Old paint",
+      "card_title": "Old paint: how to get rid of it",
+      "blurb": "Free reuse schemes, drying out emulsion, and what 11 councils’ tips say about gloss.",
+      "icon": "i-drop",
+      "image": "old-paint-tins"
     }
   ],
   "images": {
@@ -539,6 +547,20 @@
       "licence": "CC BY-SA 3.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:High_Street,_Stockton_on_Tees.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "old-paint-tins": {
+      "alt": "Five open tins of leftover paint in purple, blue, yellow, green and red, with their paint-covered lids laid beside them in a cardboard box",
+      "author": "Rpperini",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Paint_cans.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
