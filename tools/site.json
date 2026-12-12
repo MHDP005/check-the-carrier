@@ -58,6 +58,15 @@
       "image": "reading"
     },
     {
+      "path": "areas/bracknell.html",
+      "name": "Bracknell",
+      "card_title": "Bracknell, Crowthorne and Sandhurst",
+      "blurb": "6 licence-checked firms, the £60 skip permit and Longshot Lane tip rules.",
+      "postcodes": "RG12, RG42, RG45, GU47",
+      "region": "berkshire",
+      "image": "bracknell"
+    },
+    {
       "path": "areas/newcastle.html",
       "name": "Newcastle upon Tyne",
       "card_title": "Newcastle upon Tyne",
@@ -561,6 +570,20 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Paint_cans.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "bracknell": {
+      "alt": "Bracknell town centre on a sunny day: a landscaped footpath and flower beds lead towards a shopping centre car park and office blocks, with a yellow and blue bus on the road",
+      "author": "Des Blenkinsopp",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Bracknell_-_geograph.org.uk_-_5342466.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
