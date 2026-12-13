@@ -226,6 +226,14 @@
       "blurb": "Free reuse schemes, drying out emulsion, and what 11 councils’ tips say about gloss.",
       "icon": "i-drop",
       "image": "old-paint-tins"
+    },
+    {
+      "path": "guides/skip-hire-prices.html",
+      "name": "Skip hire prices",
+      "card_title": "Skip hire prices: what a skip really costs",
+      "blurb": "Published prices, VAT, permit fees from £22.40 to £139, weight and extra charges.",
+      "icon": "i-pound",
+      "image": "overfull-skip"
     }
   ],
   "images": {
@@ -584,6 +592,20 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Bracknell_-_geograph.org.uk_-_5342466.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "overfull-skip": {
+      "alt": "A rusty skip loaded well above its sides with timber, carpet, plastic sheeting and bags of rubbish",
+      "author": "Acabashi",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_rusty_skip_overfull_at_Hatfield_Broad_Oak_Essex_England.JPG",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
