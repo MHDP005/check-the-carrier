@@ -119,6 +119,15 @@
       "postcodes": "TS15–TS20, TS22–TS23",
       "region": "north-east",
       "image": "stockton"
+    },
+    {
+      "path": "areas/north-tyneside.html",
+      "name": "North Tyneside",
+      "card_title": "North Tyneside: Wallsend, North Shields and Whitley Bay",
+      "blurb": "5 licence-checked firms, the £15 skip permit and North Shields tip DIY charges.",
+      "postcodes": "NE12, NE25–NE30",
+      "region": "north-east",
+      "image": "north-tyneside"
     }
   ],
   "guides": [
@@ -606,6 +615,20 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:A_rusty_skip_overfull_at_Hatfield_Broad_Oak_Essex_England.JPG",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "north-tyneside": {
+      "alt": "The white dome of the Spanish City in Whitley Bay against a blue sky with white clouds, with a green cupola on top and a green dancing lady statue on a white tower to the left",
+      "author": "Iain Lees",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Dome_and_Dancing_Lady,_Spanish_City_-_geograph.org.uk_-_2079199.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
