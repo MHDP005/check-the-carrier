@@ -243,6 +243,14 @@
       "blurb": "Published prices, VAT, permit fees from £22.40 to £139, weight and extra charges.",
       "icon": "i-pound",
       "image": "overfull-skip"
+    },
+    {
+      "path": "guides/sofas-and-upholstered-furniture.html",
+      "name": "Sofas and armchairs",
+      "card_title": "Old sofas and armchairs: how to get rid of them",
+      "blurb": "Why sofas can’t go in a skip, council collection prices, tips and charity pickups.",
+      "icon": "i-sofa",
+      "image": "fly-tipped-sofa"
     }
   ],
   "images": {
@@ -629,6 +637,20 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:The_Dome_and_Dancing_Lady,_Spanish_City_-_geograph.org.uk_-_2079199.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "fly-tipped-sofa": {
+      "alt": "A dirty white faux-leather sofa with chrome feet dumped among fallen leaves and bare trees in a wood",
+      "author": "Mark Kobayashi-Hillary",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sofa_in_Coldfall_wood.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
