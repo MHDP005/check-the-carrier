@@ -128,6 +128,15 @@
       "postcodes": "NE12, NE25–NE30",
       "region": "north-east",
       "image": "north-tyneside"
+    },
+    {
+      "path": "areas/south-tyneside.html",
+      "name": "South Tyneside",
+      "card_title": "South Tyneside: South Shields, Jarrow and Hebburn",
+      "blurb": "6 licence-checked firms, the council’s own skip service and Recycling Village rules.",
+      "postcodes": "NE31–NE36",
+      "region": "north-east",
+      "image": "south-tyneside"
     }
   ],
   "guides": [
@@ -651,6 +660,20 @@
       "licence": "CC BY 2.0",
       "licence_url": "https://creativecommons.org/licenses/by/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Sofa_in_Coldfall_wood.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "south-tyneside": {
+      "alt": "Marsden Rock and a second sea stack standing off the rocky shore at Marsden Bay, with cliffs, a sandy beach and the South Shields skyline in the distance",
+      "author": "David Rogers",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Marsden_Rock_-_geograph.org.uk_-_6068124.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
