@@ -260,6 +260,14 @@
       "blurb": "Why sofas can’t go in a skip, council collection prices, tips and charity pickups.",
       "icon": "i-sofa",
       "image": "fly-tipped-sofa"
+    },
+    {
+      "path": "guides/tyres.html",
+      "name": "Old tyres",
+      "card_title": "Old tyres: how to get rid of them legally",
+      "blurb": "Why tyres can’t go in a skip, garage take-back, and tip limits and charges near you.",
+      "icon": "i-tyre",
+      "image": "dumped-tyres"
     }
   ],
   "images": {
@@ -674,6 +682,20 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Marsden_Rock_-_geograph.org.uk_-_6068124.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "dumped-tyres": {
+      "alt": "A large heap of old car tyres dumped illegally among dead grass and scrub beside a wooden fence post",
+      "author": "Stephen Burton",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Unlawfully_dumped_tyres_-_geograph.org.uk_-_3428272.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
