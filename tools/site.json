@@ -137,6 +137,15 @@
       "postcodes": "NE31–NE36",
       "region": "north-east",
       "image": "south-tyneside"
+    },
+    {
+      "path": "areas/gateshead.html",
+      "name": "Gateshead",
+      "card_title": "Gateshead: Low Fell, Felling, Whickham & Blaydon",
+      "blurb": "6 licence-checked firms, £30–£40 skip permits, Campground and Cowen Road tip rules.",
+      "postcodes": "NE8–NE11, NE16, NE21, NE39–NE40",
+      "region": "north-east",
+      "image": "gateshead"
     }
   ],
   "guides": [
@@ -696,6 +705,20 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Unlawfully_dumped_tyres_-_geograph.org.uk_-_3428272.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "gateshead": {
+      "alt": "Baltic Flour Mill and the Gateshead Millennium Bridge on the south bank of the River Tyne in bright sunshine",
+      "author": "Benjamin Smith",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gateshead_-_Baltic_Flour_Mill_and_Millennium_Bridge.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
