@@ -277,6 +277,14 @@
       "blurb": "Why tyres can’t go in a skip, garage take-back, and tip limits and charges near you.",
       "icon": "i-tyre",
       "image": "dumped-tyres"
+    },
+    {
+      "path": "guides/wait-and-load.html",
+      "name": "Wait-and-load skip hire",
+      "card_title": "Wait-and-load skip hire: how it works",
+      "blurb": "15–45 minute loading windows, extra waiting fees, yellow-line and red-route rules, and permits.",
+      "icon": "i-clock",
+      "image": "wait-and-load-skip"
     }
   ],
   "images": {
@@ -719,6 +727,20 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Gateshead_-_Baltic_Flour_Mill_and_Millennium_Bridge.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "wait-and-load-skip": {
+      "alt": "A yellow builders’ skip squeezed into a narrow residential lane beside brick cottages and red wheelie bins",
+      "author": "Kolforn",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:-2021-04-13_Builders_skip,_High_Street,_Mundesley.JPG",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
