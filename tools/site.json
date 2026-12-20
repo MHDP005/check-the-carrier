@@ -146,6 +146,15 @@
       "postcodes": "NE8–NE11, NE16, NE21, NE39–NE40",
       "region": "north-east",
       "image": "gateshead"
+    },
+    {
+      "path": "areas/hartlepool.html",
+      "name": "Hartlepool",
+      "card_title": "Hartlepool: Headland, Seaton Carew & West Park",
+      "blurb": "6 licence-checked firms, £15 road skip permits, Burn Road tip bookings and £26.50 bulky pickups.",
+      "postcodes": "TS24–TS27",
+      "region": "north-east",
+      "image": "hartlepool"
     }
   ],
   "guides": [
@@ -741,6 +750,20 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:-2021-04-13_Builders_skip,_High_Street,_Mundesley.JPG",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "hartlepool": {
+      "alt": "Red-brick historic building and tree-lined green at Hartlepool Headland Town Square with St Hilda’s Church tower rising behind",
+      "author": "Graham Robson",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hartlepool_Headland_Town_Square_-_geograph.org.uk_-_6099919.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
