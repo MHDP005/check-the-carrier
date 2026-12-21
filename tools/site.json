@@ -294,6 +294,14 @@
       "blurb": "15–45 minute loading windows, extra waiting fees, yellow-line and red-route rules, and permits.",
       "icon": "i-clock",
       "image": "wait-and-load-skip"
+    },
+    {
+      "path": "guides/diy-waste-at-the-tip.html",
+      "name": "DIY waste at the tip",
+      "card_title": "DIY waste at the tip: what is free and what councils charge",
+      "blurb": "England’s free 2-bag / 4-visit DIY tip rule, excess council charges, and when a skip makes more sense.",
+      "icon": "i-recycle",
+      "image": "diy-waste-tip"
     }
   ],
   "images": {
@@ -764,6 +772,20 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Hartlepool_Headland_Town_Square_-_geograph.org.uk_-_6099919.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "diy-waste-tip": {
+      "alt": "Numbered skip bays and recycling signage at a UK household waste recycling centre with a car boot open beside the walkway",
+      "author": "Djm-leighpark",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Havant_Household_Waste_Recycling_Centre_June_2022_(20220626_175409(0)).jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
