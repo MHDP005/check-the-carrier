@@ -155,6 +155,15 @@
       "postcodes": "TS24–TS27",
       "region": "north-east",
       "image": "hartlepool"
+    },
+    {
+      "path": "areas/northumberland.html",
+      "name": "Northumberland",
+      "card_title": "Northumberland: Morpeth, Blyth, Hexham & Alnwick",
+      "blurb": "6 licence-checked firms, £27 road skip permits, 12 tip sites and £45 bulky collections.",
+      "postcodes": "NE22–NE24, NE43–NE49, NE61–NE71, TD15",
+      "region": "north-east",
+      "image": "northumberland"
     }
   ],
   "guides": [
@@ -786,6 +795,20 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Havant_Household_Waste_Recycling_Centre_June_2022_(20220626_175409(0)).jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "northumberland": {
+      "alt": "Stone twin-towered Morpeth Town Hall viewed across the Market Place in Northumberland, with flower planters and red-brick shops along the street",
+      "author": "Robert Graham",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Morpeth_Town_Hall_from_the_Market_Place_-_geograph.org.uk_-_7609122.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
