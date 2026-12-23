@@ -311,6 +311,14 @@
       "blurb": "England’s free 2-bag / 4-visit DIY tip rule, excess council charges, and when a skip makes more sense.",
       "icon": "i-recycle",
       "image": "diy-waste-tip"
+    },
+    {
+      "path": "guides/batteries-vapes-and-gas-bottles.html",
+      "name": "Batteries, vapes & gas bottles",
+      "card_title": "Old batteries, vapes and gas bottles: how to get rid of them safely",
+      "blurb": "Why skips ban them, free shop take-back rules, gas bottle returns and council tip rules.",
+      "icon": "i-battery",
+      "image": "batteries-vapes-gas"
     }
   ],
   "images": {
@@ -809,6 +817,20 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Morpeth_Town_Hall_from_the_Market_Place_-_geograph.org.uk_-_7609122.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "batteries-vapes-gas": {
+      "alt": "Assorted used household AA, AAA and D-cell batteries collected inside a battery recycling container",
+      "author": "Waldyrious",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Used_batteries_inside_recycling_container.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
