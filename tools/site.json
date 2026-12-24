@@ -164,6 +164,15 @@
       "postcodes": "NE22–NE24, NE43–NE49, NE61–NE71, TD15",
       "region": "north-east",
       "image": "northumberland"
+    },
+    {
+      "path": "areas/redcar-and-cleveland.html",
+      "name": "Redcar and Cleveland",
+      "card_title": "Redcar & Cleveland: Redcar, Saltburn & Guisborough",
+      "blurb": "6 licence-checked firms, £33–£37/week road permits, Dunsdale Tip rules and £27 bulky collections.",
+      "postcodes": "TS6, TS10–TS14",
+      "region": "north-east",
+      "image": "redcar-and-cleveland"
     }
   ],
   "guides": [
@@ -831,6 +840,20 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Used_batteries_inside_recycling_container.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "redcar-and-cleveland": {
+      "alt": "Wide sandy beach and coastal cliffs at Saltburn-by-the-Sea in Redcar and Cleveland, viewed from Saltburn Pier",
+      "author": "habiloid",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Saltburn_Sands_seen_from_the_pier_-_geograph.org.uk_-_7838967.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
