@@ -345,6 +345,14 @@
       "blurb": "Which wood goes in a normal skip, why creosote sleepers and pre-2007 treated timber are hazardous, tip charges, and bonfire rules.",
       "icon": "i-layers",
       "image": "guide-wood"
+    },
+    {
+      "path": "guides/carpets-and-flooring.html",
+      "name": "Carpets and flooring",
+      "card_title": "Old carpets and flooring: how to get rid of them",
+      "blurb": "Council carpet collections, tip rules, skips and skip bags, laminate and vinyl flooring.",
+      "icon": "i-home",
+      "image": "guide-carpets"
     }
   ],
   "images": {
@@ -899,6 +907,20 @@
       "licence": "CC BY-SA 3.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:St_Albans_Cathedral_Exterior_from_west,_Herfordshire,_UK_-_Diliff.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "guide-carpets": {
+      "alt": "A large pile of old rolled-up carpets, some still on their cardboard tubes, stacked outside a building next to a roll of green artificial grass",
+      "author": "Mtaylor848",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rolls_outside_Berriman,_Broad_Lane,_Pontefract_(25th_April_2019).jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
