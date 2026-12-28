@@ -182,6 +182,15 @@
       "postcodes": "AL1–AL5",
       "region": "hertfordshire",
       "image": "st-albans"
+    },
+    {
+      "path": "areas/hemel-hempstead.html",
+      "name": "Hemel Hempstead",
+      "card_title": "Hemel Hempstead, Berkhamsted and Kings Langley",
+      "blurb": "6 licence-checked firms, the £54 county skip licence and two Dacorum recycling centres.",
+      "postcodes": "HP1–HP3",
+      "region": "hertfordshire",
+      "image": "hemel-hempstead"
     }
   ],
   "guides": [
@@ -921,6 +930,20 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Rolls_outside_Berriman,_Broad_Lane,_Pontefract_(25th_April_2019).jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "hemel-hempstead": {
+      "alt": "A pale yellow corner building with a curved front and white sash windows on Hemel Hempstead High Street, with a cobbled pavement in front",
+      "author": "Ian Rob",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hemel_Hempstead_High_Street_-_geograph.org.uk_-_7555977.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
