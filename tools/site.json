@@ -362,6 +362,14 @@
       "blurb": "Council carpet collections, tip rules, skips and skip bags, laminate and vinyl flooring.",
       "icon": "i-home",
       "image": "guide-carpets"
+    },
+    {
+      "path": "guides/christmas-trees-and-festive-waste.html",
+      "name": "Christmas trees and festive waste",
+      "card_title": "Christmas trees and festive waste: how to recycle them",
+      "blurb": "Local Christmas tree collections and what to do with wrapping, packaging, fairy lights and leftovers.",
+      "icon": "i-recycle",
+      "image": "guide-christmas-trees"
     }
   ],
   "images": {
@@ -944,6 +952,20 @@
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Hemel_Hempstead_High_Street_-_geograph.org.uk_-_7555977.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "guide-christmas-trees": {
+      "alt": "A pile of discarded real Christmas trees on snowy ground in Aarhus, Denmark, with bare winter trees and buildings behind",
+      "author": "Ciara Ní Riain",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Christmas_Tree_Disposal_point_by_Botanic_Gardens_Aarhus_Denmark.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
