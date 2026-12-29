@@ -5,6 +5,7 @@
   delete any optional block you do not need, then:
     1. add the page to "areas" in tools/site.json (path, name, card_title, blurb, postcodes, image or null);
     2. if you add a photo, put it in "images" in tools/site.json and the files in assets/img/ (see README "Photos");
+       Christmas guide links are added automatically by the build to every area page.
     3. run: python3 tools/build_site.py   (fills header, nav, footer, home cards, area picker, sitemap; fails on errors).
   Keep it plain and short: one idea per paragraph, about 2 sentences each, and put long detail inside <details class="more">.
 -->
@@ -116,6 +117,8 @@
         <p><strong>Re-check the register before you book.</strong> Registrations expire and companies change. A listing here is only a starting point. Search the <a href="https://environment.data.gov.uk/public-register/view/search-waste-carriers-brokers">official Environment Agency register</a> yourself, and read our <a href="../guides/check-a-waste-carrier.html">licence-checking guide</a>.</p>
       </div>
 
+      <!-- GENERATED:christmas-area -->
+      <!-- /GENERATED:christmas-area -->
       <!-- 5. CONTENT BLOCKS: one <section class="block"> per H2. Icon bubble tones: (none)=green, sun, coral, sky.
            Show the first 1-2 short paragraphs; put the rest in <details class="more">. -->
       <section class="block" id="council">

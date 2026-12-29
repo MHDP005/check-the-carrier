@@ -439,3 +439,28 @@ details.sources-box > div { padding-bottom: 0.6rem; }
 .credit-item img { width: 7rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
 .card-photo-blank { display: grid; place-items: center; aspect-ratio: 3 / 2; background: linear-gradient(135deg, var(--green-soft), var(--sun-soft)); border-radius: var(--radius) var(--radius) 0 0; color: var(--green); }
 .card-photo-blank .icon { width: 3rem; height: 3rem; }
+
+/* Seasonal Christmas guide links */
+.seasonal-home { padding: 1.25rem 0 0; }
+.seasonal-home-inner {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.8rem 1rem;
+  padding: 1rem 1.2rem; background: var(--green-soft);
+  border: 1px solid var(--green-line); border-left: 6px solid var(--green);
+  border-radius: var(--radius);
+}
+.seasonal-home .icon-bubble { background: var(--paper); }
+.seasonal-home-title { font-size: 1.2rem; font-weight: 800; color: var(--green-dark); }
+.seasonal-home-text p { margin: 0; }
+.seasonal-home-inner > .btn { grid-column: 1 / -1; justify-self: start; }
+@media (min-width: 48rem) {
+  .seasonal-home-inner { grid-template-columns: auto 1fr auto; }
+  .seasonal-home-inner > .btn { grid-column: auto; white-space: nowrap; }
+}
+.seasonal-area {
+  display: flex; align-items: flex-start; gap: 0.55rem;
+  margin: 0 0 1.1rem; padding: 0.75rem 1rem;
+  background: var(--green-soft); border: 1px solid var(--green-line);
+  border-radius: var(--radius-sm);
+}
+.seasonal-area > .icon { margin-top: 0.2rem; color: var(--green-dark); }
+.seasonal-area-quiet { padding: 0; margin: 1.5rem 0; background: none; border: 0; color: var(--muted); }

@@ -9,6 +9,7 @@ What it does, for every *.html page outside tools/, assets/ and screenshots/:
     with the shared header and nav (built from tools/site.json);
   * replaces the block between <!-- SITE FOOTER --> and <!-- /SITE FOOTER -->
     with the shared footer, keeping the page's own <div class="disclosure"> text;
+  * builds the annual Christmas feature and area links from "christmas_season";
   * fills any <!-- GENERATED:name --> ... <!-- /GENERATED:name --> block
     (area-cards, area-options, area-links, guide-cards, photo-credits);
   * fills the AFFILIATE CTA SLOT on area pages whose "region" matches an
@@ -31,11 +32,13 @@ by hand, and never use a partner outside its coverage area.
 """
 from __future__ import annotations
 
+import datetime as dt
 import html
 import json
 import re
 import sys
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", "tools", "screenshots", "assets", "node_modules"}
@@ -254,6 +257,129 @@ def iter_pages() -> list[Path]:
     return sorted(pages)
 
 
+def london_today() -> dt.date:
+    return dt.datetime.now(ZoneInfo("Europe/London")).date()
+
+
+def christmas_in_season(today: dt.date | None = None) -> bool:
+    """Annual, inclusive window in Europe/London, with optional manual override."""
+    cfg = SITE.get("christmas_season") or {}
+    if not cfg:
+        return False
+    mode = cfg.get("mode", "auto")
+    if mode not in ("auto", "on", "off"):
+        raise ValueError('tools/site.json: christmas_season.mode must be "auto", "on" or "off"')
+    start, end = cfg.get("start", "12-20"), cfg.get("end", "01-15")
+    for value in (start, end):
+        if not re.fullmatch(r"\d{2}-\d{2}", value):
+            raise ValueError(f"tools/site.json: invalid Christmas season date {value!r}; use MM-DD")
+        dt.date.fromisoformat("2024-" + value)  # leap year permits 02-29
+    if mode == "on":
+        return True
+    if mode == "off":
+        return False
+    day = (today or london_today()).strftime("%m-%d")
+    if start <= end:
+        return start <= day <= end
+    return day >= start or day <= end
+
+
+XMAS_BLOCK_RE = re.compile(
+    r"^[ \t]*<!-- GENERATED:christmas-(home|area) -->.*?<!-- /GENERATED:christmas-\1 -->[ \t]*\n?"
+    r"|<!-- GENERATED:christmas-(home|area) -->.*?<!-- /GENERATED:christmas-\2 -->",
+    re.S | re.M,
+)
+
+
+def insert_christmas_block(text: str, pos: int, name: str, content: str, indent: str) -> str:
+    line_start = text.rfind("\n", 0, pos) + 1
+    if not text[line_start:pos].strip():
+        pos = line_start
+    inner = f"{indent}  {content}\n" if content else ""
+    block = (f"{indent}<!-- GENERATED:christmas-{name} -->\n"
+             f"{inner}{indent}<!-- /GENERATED:christmas-{name} -->\n")
+    return text[:pos] + block + text[pos:]
+
+
+def first_uncommented(pattern: str, text: str, start: int = 0, end: int | None = None):
+    comments = [m.span() for m in re.finditer(r"<!--.*?-->", text, re.S)]
+    for m in re.finditer(pattern, text, re.S):
+        if m.start() < start or (end is not None and m.start() >= end):
+            continue
+        if not any(a <= m.start() < b for a, b in comments):
+            return m
+    return None
+
+
+def fill_christmas(rel: Path, text: str, prefix: str) -> str:
+    """Generate seasonal links for the home page and every area page, including new ones."""
+    cfg = SITE.get("christmas_season") or {}
+    current = rel.as_posix()
+    area = area_by_path(current)
+    is_home = current == "index.html"
+    is_area = area is not None or rel.parts[0] == "areas"
+    text = XMAS_BLOCK_RE.sub("", text)
+    if not cfg or not (is_home or is_area):
+        return text
+    target = cfg.get("path", "guides/christmas-trees-and-festive-waste.html")
+    if not any(g["path"] == target for g in SITE.get("guides", [])):
+        return text
+    href = esc(prefix + target)
+    active = christmas_in_season()
+
+    if is_home:
+        content = ""
+        if active:
+            content = (
+                '<section class="seasonal-home" aria-label="Christmas tree recycling">\n'
+                '      <div class="wrap">\n'
+                '        <div class="seasonal-home-inner">\n'
+                f'          <span class="icon-bubble">{icon("i-recycle", prefix)}</span>\n'
+                '          <div class="seasonal-home-text">\n'
+                '            <p class="seasonal-home-title">Getting rid of your Christmas tree?</p>\n'
+                '            <p>See council collections, drop-off points and tip rules, plus how to recycle the rest of your festive waste.</p>\n'
+                '          </div>\n'
+                f'          <a class="btn btn-primary" href="{href}">Christmas tree disposal guide {icon("i-arrow", prefix)}</a>\n'
+                '        </div>\n'
+                '      </div>\n'
+                '    </section>'
+            )
+        hero = text.find('<section class="hero"')
+        if hero == -1:
+            raise ValueError("index.html: cannot find home hero for Christmas feature")
+        end = text.index("</section>", hero) + len("</section>")
+        following = text.find("<section", end)
+        pos = following if following != -1 else text.index("</main>")
+        return insert_christmas_block(text, pos, "home", content, "    ")
+
+    sources = first_uncommented(r'<details class="sources-box"[^>]*>', text)
+    main_end = text.find("</main>")
+    if active:
+        info = cfg.get("area_links", {}).get(current)
+        if info:
+            link = f'<a href="{href}#local-trees">{esc(info["anchor"])}</a>'
+            sentence = f'{esc(info.get("lead", "Getting rid of your Christmas tree?"))} See {link}.'
+        else:
+            link = f'<a href="{href}">how to dispose of your Christmas tree and festive waste</a>'
+            sentence = f"Getting rid of your Christmas tree? Read {link}."
+        content = f'<p class="seasonal-area">{icon("i-recycle", prefix)} <span>{sentence}</span></p>'
+        start = text.find("<main")
+        first = first_uncommented(r'<section class="block"(?:\s|>)', text, start, main_end) if start != -1 else None
+        if first:
+            pos = first.start()
+        elif sources:
+            pos = sources.start()
+        else:
+            pos = main_end
+    else:
+        content = (f'<p class="seasonal-area seasonal-area-quiet"><strong>Related guide:</strong> '
+                   f'<a href="{href}">Christmas trees and festive waste: how to recycle them</a></p>')
+        pos = sources.start() if sources else main_end
+    if pos == -1:
+        raise ValueError(f"{rel}: cannot place Christmas guide link")
+    return insert_christmas_block(text, pos, "area", content, "      ")
+
+
 def approved_partners() -> list[dict]:
     return [p for p in SITE.get("partners", []) if p.get("status") == "approved"]
 
@@ -394,6 +520,7 @@ def process(rel: Path, text: str) -> str:
     for name, fn in GENERATORS.items():
         text = re.sub(rf"(<!-- GENERATED:{name} -->)(.*?)(<!-- /GENERATED:{name} -->)",
                       lambda mm, fn=fn: mm.group(1) + fn(prefix) + mm.group(3), text, flags=re.S)
+    text = fill_christmas(rel, text, prefix)
     # Fonts: one family, swap
     text = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">', FONT_LINK, text)
     text = re.sub(r'<meta[^>]*name="theme-color"[^>]*>', '<meta name="theme-color" content="#17694b">', text)
@@ -466,6 +593,11 @@ def validate(rel: Path, text: str) -> list[str]:
 def main() -> int:
     check_only = "--check" in sys.argv
     errors = validate_partners_config()
+    try:
+        christmas_in_season()
+    except (ValueError, TypeError) as e:
+        print(f"ERROR {e}", file=sys.stderr)
+        return 1
     for rel in iter_pages():
         path = ROOT / rel
         old = path.read_text(encoding="utf-8")

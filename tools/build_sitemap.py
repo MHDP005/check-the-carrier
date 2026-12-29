@@ -16,6 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
+from zoneinfo import ZoneInfo
 
 BASE_URL = "https://checkmyskip.co.uk"
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,8 +24,18 @@ SKIP_DIRS = {".git", "tools", "screenshots", "assets"}
 
 
 def lastmod_for(path: Path) -> str:
-    """Prefer the last git commit date (YYYY-MM-DD); fall back to file mtime."""
+    """Use today's date for uncommitted changes, otherwise the last git commit date."""
     try:
+        relative = path.relative_to(ROOT).as_posix()
+        changed = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=all", "--", relative],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if changed.returncode == 0 and changed.stdout.strip():
+            return dt.datetime.now(ZoneInfo("Europe/London")).date().isoformat()
         result = subprocess.run(
             ["git", "log", "-1", "--format=%cs", "--", str(path.relative_to(ROOT))],
             cwd=ROOT,

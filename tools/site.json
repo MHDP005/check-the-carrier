@@ -2,6 +2,41 @@
   "_readme": "Single source of truth for nav, footer, home-page cards, the area picker, photo credits and approved referral partners. Area pages need a region (berkshire, surrey, greater-london, north-east). After editing, run: python3 tools/build_site.py",
   "site_name": "Check My Skip",
   "base_url": "https://checkmyskip.co.uk",
+  "christmas_season": {
+    "mode": "auto",
+    "start": "12-20",
+    "end": "01-15",
+    "path": "guides/christmas-trees-and-festive-waste.html",
+    "area_links": {
+      "areas/slough.html": {
+        "anchor": "Christmas tree recycling in Slough, including free drop-off at Chalvey"
+      },
+      "areas/windsor.html": {
+        "anchor": "Christmas tree drop-off points in Windsor and Maidenhead"
+      },
+      "areas/maidenhead.html": {
+        "anchor": "Christmas tree drop-off points in Maidenhead and Windsor"
+      },
+      "areas/reading.html": {
+        "anchor": "Christmas tree drop-off points in Reading"
+      },
+      "areas/bracknell.html": {
+        "anchor": "Christmas tree and festive waste recycling at re3 centres"
+      },
+      "areas/staines.html": {
+        "anchor": "Spelthorne’s Christmas tree collection and drop-off points"
+      },
+      "areas/uxbridge.html": {
+        "anchor": "Hillingdon’s free Christmas tree collection"
+      },
+      "areas/newcastle.html": {
+        "anchor": "Christmas tree recycling in Newcastle’s garden waste bins and recycling centres"
+      },
+      "areas/durham.html": {
+        "anchor": "Durham’s Christmas tree collection and free recycling centre drop-off"
+      }
+    }
+  },
   "areas": [
     {
       "path": "areas/slough.html",
