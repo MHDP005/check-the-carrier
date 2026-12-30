@@ -1028,5 +1028,177 @@
       "cta_heading": "Need a skip in the North East?",
       "cta_button": "Contact GRIDCO"
     }
-  ]
+  ],
+  "amazon_associates": {
+    "tag": "checkmyskip-21",
+    "products": {
+      "B08RXG3N2X": {
+        "name": "Airtech-UK 1 tonne bulk bags, pack of 2",
+        "icon": "bulk"
+      },
+      "B0D4MDY73K": {
+        "name": "PRIMES DIY 1 tonne bulk bag with handles",
+        "icon": "bulk"
+      },
+      "B097C9JRXG": {
+        "name": "EcoBag heavy duty rubble sacks, 20 pack",
+        "icon": "sack"
+      },
+      "B001GU6FYI": {
+        "name": "Einhell folding hand truck, 90kg",
+        "icon": "truck"
+      },
+      "B09XR5TXJN": {
+        "name": "Ram reusable garden waste bags, 272L, pack of 3",
+        "icon": "garden"
+      },
+      "B0BDR317W8": {
+        "name": "500L reusable garden waste bags, pack of 2",
+        "icon": "garden"
+      },
+      "B08S461BM1": {
+        "name": "JSP M632 FFP3 dust masks, 10 pack",
+        "icon": "mask"
+      },
+      "B09LV8B3K4": {
+        "name": "KAYGO nitrile work gloves, 3 pairs",
+        "icon": "gloves"
+      },
+      "B09VPDFF7G": {
+        "name": "Pelle & Sol adjustable garden rake",
+        "icon": "rake"
+      },
+      "B0FRMZSCZX": {
+        "name": "CKB LTD leaf grabbers, pair",
+        "icon": "leaves"
+      },
+      "B009W1H61O": {
+        "name": "3M sealed anti-fog safety goggles",
+        "icon": "goggles"
+      },
+      "B0DJM9KD1F": {
+        "name": "Ratchet straps with hooks, 6m, pack of 4",
+        "icon": "straps"
+      }
+    },
+    "guides": {
+      "guides/garden-waste.html": {
+        "insert_after_section": "your-options",
+        "intro": "Getting the garden ready for summer? These make collecting leaves, clippings and prunings a little easier.",
+        "products": [
+          {
+            "asin": "B09XR5TXJN",
+            "why": "Three reusable bags let you collect cuttings as you work around the garden, then empty them into your tip load or skip."
+          },
+          {
+            "asin": "B0BDR317W8",
+            "why": "The extra-large bags hold lots of bulky, dry leaves and hedge trimmings. Fill them only as much as you can comfortably move."
+          },
+          {
+            "asin": "B09VPDFF7G",
+            "why": "Gather winter leaves and moss from the lawn. The adjustable handle folds down for easier storage."
+          },
+          {
+            "asin": "B0FRMZSCZX",
+            "why": "Scoop up piles of leaves by the handful without so many muddy fingers."
+          },
+          {
+            "asin": "B09LV8B3K4",
+            "why": "A bit of grip and protection from dirt and scrapes while you sort garden waste. These aren’t heavy-duty thorn-proof gloves."
+          }
+        ],
+        "note": "Garden tip: use these to carry your waste, then empty them. Check with your council before putting any loose bag out for collection."
+      },
+      "guides/rubble-and-soil.html": {
+        "insert_after_section": "your-options",
+        "intro": "For a patio, shed base or garden dig-out, it helps to get the heavy stuff sorted before your skip arrives.",
+        "products": [
+          {
+            "asin": "B097C9JRXG",
+            "why": "Keep bricks, tiles and soil separate in smaller sacks. Fill each one only as much as you can safely lift."
+          },
+          {
+            "asin": "B0D4MDY73K",
+            "why": "A single large bag for storing or taking a bigger load, if your tip or carrier accepts it."
+          },
+          {
+            "asin": "B09LV8B3K4",
+            "why": "Protect your hands from dirt and rough rubble while clearing up."
+          },
+          {
+            "asin": "B08S461BM1",
+            "why": "Helps reduce the ordinary dust you breathe in during a clear-out. Check the mask fits closely and follow its instructions."
+          },
+          {
+            "asin": "B009W1H61O",
+            "why": "Help keep dust and small bits of debris out of your eyes."
+          }
+        ],
+        "note": "These are empty storage and carrying bags. Buying one does not include waste collection, and a plain bulk bag is not a substitute for a hired skip bag. Rubble is very heavy: check weight limits before filling."
+      },
+      "guides/diy-waste-at-the-tip.html": {
+        "insert_after_section": "tip-vs-skip",
+        "intro": "Sorting a room or tackling a spring DIY project? Here are a few things to help you pack and move the leftovers.",
+        "products": [
+          {
+            "asin": "B097C9JRXG",
+            "why": "These 40 litre sacks make it easier to separate rubble, timber offcuts and other DIY waste before you reach the tip."
+          },
+          {
+            "asin": "B08RXG3N2X",
+            "why": "Two large bags for gathering a bigger project’s waste at home. Check whether your carrier accepts them before filling."
+          },
+          {
+            "asin": "B001GU6FYI",
+            "why": "Wheel boxes and bags to the car or van instead of carrying every load. Secure the load and stay within its 90kg limit."
+          },
+          {
+            "asin": "B08S461BM1",
+            "why": "Helps reduce exposure to ordinary building dust while you clear away dry rubble or timber offcuts."
+          },
+          {
+            "asin": "B0DJM9KD1F",
+            "why": "Secure suitable loads on a trailer or in a van, using proper anchor points and checking the straps’ load limits."
+          }
+        ],
+        "note": "Check your council’s bag limits before you travel. Bulk bags don’t include collection. Don’t overload your vehicle, and keep plasterboard separate from other waste."
+      },
+      "guides/carpets-and-flooring.html": {
+        "insert_after_section": "hard-flooring",
+        "intro": "A new floor is a lovely spring project. These can help with moving the old one out.",
+        "products": [
+          {
+            "asin": "B09LV8B3K4",
+            "why": "Get a better grip on old carpet and keep dirt and dust off your hands."
+          },
+          {
+            "asin": "B001GU6FYI",
+            "why": "Move rolled carpet or stacked flooring across a garage or driveway. Secure each load and don’t exceed 90kg."
+          },
+          {
+            "asin": "B0DJM9KD1F",
+            "why": "Tie rolled-up carpet into neat bundles and secure it properly for transport."
+          },
+          {
+            "asin": "B097C9JRXG",
+            "why": "Bag up ordinary carpet offcuts, underlay or flooring debris separately, and don’t fill sacks with more than you can lift."
+          }
+        ],
+        "note": "Old floor tiles and adhesives may contain asbestos. If you’re unsure about the age or material of your flooring, have it checked before lifting it."
+      }
+    },
+    "icons": {
+      "bulk": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#17694b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 19V10c0-5 10-5 10 1v8m14 0v-9c0-5 10-5 10 1v8\"/><path d=\"M12 19h40l2 32c0 4-3 5-6 5H16c-3 0-6-2-6-5z\" fill=\"#fff4d6\"/><path d=\"M12 20c8 5 32 5 40 0\"/><path d=\"M23 33v14m9-14v14m9-14v14\" opacity=\".55\"/></svg>",
+      "sack": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#17694b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 12l6 4 6-5 6 5 6-4 3 13-5 5 8 26H14l8-26-5-5z\" fill=\"#e7f1f8\"/><path d=\"M19 30h26M26 39l-3 11m14-10 3 10\"/></svg>",
+      "garden": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#17694b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"32\" cy=\"18\" rx=\"22\" ry=\"8\" fill=\"#fff4d6\"/><path d=\"M10 18l5 34c2 7 32 7 34 0l5-34z\" fill=\"#e3f3ea\"/><path d=\"M20 28v6c0 5 6 5 6 0v-5m12 0v5c0 5 6 5 6 0v-6\"/><path d=\"M25 16c0-8 8-12 13-11 0 8-5 12-13 11z\" fill=\"#b7dcc7\"/></svg>",
+      "rake": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#17694b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M47 7 30 35\"/><path d=\"m23 30 15 10-5 8c-8 3-19-4-22-13z\" fill=\"#f5b82e\"/><path d=\"m12 36-5 10m11-6-5 12m12-9-3 12m10-11-1 12m7-14 3 12\"/></svg>",
+      "leaves": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#17694b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M29 43C13 46 5 33 7 15c15-2 23 9 24 22z\" fill=\"#e3f3ea\"/><path d=\"M35 43c16 3 24-10 22-28-15-2-23 9-24 22z\" fill=\"#fff4d6\"/><path d=\"M19 45l3 12h7l3-15 3 15h7l3-12\"/><path d=\"m12 21 16 18m24-18-16 18M10 29h7m37 0h-7\"/></svg>",
+      "gloves": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#17694b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 52V43L12 31c-3-4 1-8 5-5l5 5V14c0-5 6-5 6 0v13-18c0-5 6-5 6 0v18-16c0-5 6-5 6 0v18-13c0-5 6-5 6 0v20c0 9-5 13-5 16v5z\" fill=\"#f5d77e\"/><path d=\"M22 47h19v8H22z\" fill=\"#fff4d6\"/></svg>",
+      "mask": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#17694b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 25 5 22v17l12 4m32-18 10-3v17l-12 4\"/><path d=\"M32 14c-7 0-16 10-18 14-3 15 8 23 18 23s21-8 18-23c-2-4-11-14-18-14z\" fill=\"#fff\"/><path d=\"M16 29c9 5 23 5 32 0\"/><ellipse cx=\"32\" cy=\"39\" rx=\"7\" ry=\"6\" fill=\"#e7f1f8\"/><path d=\"M29 39h6\"/></svg>",
+      "truck": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#17694b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 10h-3c-4 0-5 3-4 7l11 31h29v6H21L10 17c-2-6 1-10 6-10h6\"/><path d=\"M29 13h17l5 29H32z\" fill=\"#f5d77e\"/><path d=\"m36 13 1 8 7 0-1-8M32 29l19-1\" /><circle cx=\"22\" cy=\"52\" r=\"6\" fill=\"#fffaf2\"/></svg>",
+      "goggles": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#17694b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 23h46c5 0 6 4 5 9l-3 12c-1 5-5 6-9 5-7-2-9-9-16-9s-9 7-16 9c-4 1-8 0-9-5L4 32c-1-5 0-9 5-9z\" fill=\"#e7f1f8\"/><path d=\"M11 29h15c3 0 3 4 0 7l-3 6H13zm42 0H38c-3 0-3 4 0 7l3 6h12z\"/><path d=\"m17 36 5-7m22 7 5-7\"/></svg>",
+      "straps": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#17694b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 45V23c0-7 48-7 48 0v22\" stroke=\"#d79b13\" stroke-width=\"8\"/><path d=\"M8 44v5a5 5 0 0 0 10 0m38-5v5a5 5 0 0 1-10 0\"/><rect x=\"21\" y=\"12\" width=\"23\" height=\"20\" rx=\"4\" fill=\"#fffaf2\"/><path d=\"M22 28h21M28 13v18m9-18v18m-13-19 18-8\"/><path d=\"M8 36h12m25 0h11\"/></svg>",
+      "spring": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#17694b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 54V30\"/><path d=\"M32 42C17 43 12 34 12 28c12-1 20 5 20 14z\" fill=\"#b7dcc7\"/><path d=\"M32 47c14 0 20-9 20-15-11-1-19 5-20 15z\" fill=\"#b7dcc7\"/><circle cx=\"32\" cy=\"12\" r=\"6\" fill=\"#f5d77e\"/><circle cx=\"23\" cy=\"22\" r=\"6\" fill=\"#f5d77e\"/><circle cx=\"41\" cy=\"22\" r=\"6\" fill=\"#f5d77e\"/><circle cx=\"32\" cy=\"22\" r=\"4\" fill=\"#fff4d6\"/></svg>"
+    }
+  }
 }

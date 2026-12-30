@@ -12,6 +12,8 @@ What it does, for every *.html page outside tools/, assets/ and screenshots/:
   * builds the annual Christmas feature and area links from "christmas_season";
   * fills any <!-- GENERATED:name --> ... <!-- /GENERATED:name --> block
     (area-cards, area-options, area-links, guide-cards, photo-credits);
+  * builds Amazon product boxes, contents links and footer disclosures on the
+    guides configured under "amazon_associates" in tools/site.json;
   * fills the AFFILIATE CTA SLOT on area pages whose "region" matches an
     approved partner in tools/site.json (for example GRIDCO in the North East);
   * updates the affiliate disclosure paragraph when a live referral link is
@@ -34,6 +36,7 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+from html.parser import HTMLParser
 import json
 import re
 import sys
@@ -498,6 +501,139 @@ def ensure_cf_beacon(text: str) -> str:
     return new if n else text
 
 
+class SectionFinder(HTMLParser):
+    """Find the end of a top-level named section, allowing nested sections."""
+
+    def __init__(self, text: str, section_id: str):
+        super().__init__(convert_charrefs=False)
+        self.text = text
+        self.section_id = section_id
+        self.depth = 0
+        self.end = None
+        self.lines = [0]
+        for m in re.finditer("\n", text):
+            self.lines.append(m.end())
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "section" or self.end is not None:
+            return
+        if self.depth:
+            self.depth += 1
+        elif dict(attrs).get("id") == self.section_id:
+            self.depth = 1
+
+    def handle_endtag(self, tag):
+        if tag == "section" and self.depth and self.end is None:
+            self.depth -= 1
+            if not self.depth:
+                line, col = self.getpos()
+                self.end = self.lines[line - 1] + col + len("</section>")
+
+
+AMAZON_BLOCK_RE = re.compile(r"<!-- AMAZON PRODUCTS -->.*?<!-- /AMAZON PRODUCTS -->", re.S)
+AMAZON_TOC_RE = re.compile(r'<li data-amazon-products="toc">.*?</li>', re.S)
+AMAZON_FOOTER_RE = re.compile(r'<p data-amazon-products="disclosure">.*?</p>', re.S)
+
+
+def amazon_config() -> dict:
+    return SITE.get("amazon_associates") or {}
+
+
+def render_amazon_box(rel: Path, cfg: dict, guide: dict) -> str:
+    tag = cfg.get("tag", "")
+    if not re.fullmatch(r"[A-Za-z0-9_-]+-21", tag) or "YOUR" in tag.upper():
+        raise ValueError("tools/site.json: amazon_associates.tag must be a real UK Amazon tracking ID")
+    prefix = "../" * (len(rel.parts) - 1)
+    items = guide.get("products", [])
+    if not 3 <= len(items) <= 5:
+        raise ValueError(f"{rel}: Amazon product box must contain 3 to 5 products")
+    icons = cfg["icons"]
+    cards = []
+    for item in items:
+        asin = item["asin"]
+        if not re.fullmatch(r"[A-Z0-9]{10}", asin):
+            raise ValueError(f"{rel}: invalid Amazon ASIN {asin!r}")
+        product = cfg["products"][asin]
+        name = esc(product["name"])
+        url = esc(f"https://www.amazon.co.uk/dp/{asin}?tag={tag}")
+        cards.append(
+            '<li class="pb-product">\n'
+            f'<div class="pb-icon">{icons[product["icon"]]}</div>\n'
+            f'<div class="pb-copy"><h3>{name}</h3><p>{esc(item["why"])}</p></div>\n'
+            f'<a class="pb-button" href="{url}" rel="sponsored nofollow noopener" target="_blank" '
+            f'aria-label="Check price on Amazon for {name} (opens in a new tab)">'
+            'Check price on Amazon <span aria-hidden="true">↗</span></a>\n'
+            '</li>'
+        )
+    return (
+        '<!-- AMAZON PRODUCTS -->\n'
+        '<section class="pb-box" id="what-youll-need" aria-labelledby="pb-title">\n'
+        '<div class="pb-top"><p class="pb-ad">Affiliate links <span>#ad</span></p>'
+        f'<p class="pb-season">{icons["spring"]} Spring clear-out</p></div>\n'
+        '<h2 id="pb-title">What you’ll need</h2>\n'
+        f'<p class="pb-intro">{esc(guide["intro"])} You don’t need to buy anything to use this guide; reuse what you already have.</p>\n'
+        f'<ul class="pb-grid pb-count-{len(cards)}">' + "".join(cards) + '</ul>\n'
+        f'<div class="pb-safety"><p>{esc(guide["note"])}</p>'
+        '<p><strong>Safety first:</strong> an FFP3 mask does not make it safe to remove asbestos yourself. '
+        'If you suspect asbestos, stop work and leave it alone; asbestos needs licensed professionals. '
+        f'<a href="{prefix}guides/asbestos.html">Read our asbestos guide</a>.</p></div>\n'
+        '</section>\n'
+        '<p class="pb-disclosure"><strong>As an Amazon Associate I earn from qualifying purchases.</strong> '
+        'If you buy through these links, we may earn a commission.</p>\n'
+        '<!-- /AMAZON PRODUCTS -->'
+    )
+
+
+def fill_amazon_products(rel: Path, text: str) -> str:
+    cfg = amazon_config()
+    guide = cfg.get("guides", {}).get(rel.as_posix())
+    text = AMAZON_TOC_RE.sub("", text)
+    text = AMAZON_FOOTER_RE.sub("", text)
+    existing = list(AMAZON_BLOCK_RE.finditer(text))
+    if len(existing) > 1:
+        raise ValueError(f"{rel}: more than one Amazon product box")
+
+    if not guide:
+        return AMAZON_BLOCK_RE.sub("", text)
+
+    block = render_amazon_box(rel, cfg, guide)
+    if existing:
+        text = AMAZON_BLOCK_RE.sub(lambda _: block, text, count=1)
+    else:
+        parser = SectionFinder(text, guide["insert_after_section"])
+        parser.feed(text)
+        if parser.end is None:
+            raise ValueError(f'{rel}: Amazon product box anchor section not found: {guide["insert_after_section"]}')
+        text = text[:parser.end] + block + text[parser.end:]
+
+    def add_toc(m):
+        nav = m.group(0)
+        anchor = guide["insert_after_section"]
+        link = '<li data-amazon-products="toc"><a class="chip" href="#what-youll-need">What you’ll need</a></li>'
+        found = re.search(r'<li><a\b[^>]*href="#' + re.escape(anchor) + r'"[^>]*>.*?</a></li>', nav, re.S)
+        if found:
+            return nav[:found.end()] + link + nav[found.end():]
+        # If the anchor section has no contents entry, insert before the next listed section.
+        position = text.find('<!-- AMAZON PRODUCTS -->')
+        for li in re.finditer(r'<li><a\b[^>]*href="#([^"]+)"[^>]*>.*?</a></li>', nav, re.S):
+            target = text.find('id="' + li.group(1) + '"')
+            if target > position:
+                return nav[:li.start()] + link + nav[li.start():]
+        return nav.replace("</ul>", link + "</ul>", 1)
+
+    text = re.sub(r'<nav\b[^>]*class="toc"[^>]*>.*?</nav>', add_toc, text, count=1, flags=re.S)
+    disclosure = (
+        '<p data-amazon-products="disclosure"><strong>Amazon affiliate links.</strong> '
+        'As an Amazon Associate I earn from qualifying purchases.</p>'
+    )
+    m = AFFILIATE_DISCLOSURE_RE.search(text)
+    if not m:
+        raise ValueError(f"{rel}: footer affiliate disclosure not found")
+    text = text[:m.end()] + disclosure + text[m.end():]
+    return text
+
+
+
 def process(rel: Path, text: str) -> str:
     prefix = "../" * (len(rel.parts) - 1)
     current = rel.as_posix()
@@ -521,6 +657,11 @@ def process(rel: Path, text: str) -> str:
         text = re.sub(rf"(<!-- GENERATED:{name} -->)(.*?)(<!-- /GENERATED:{name} -->)",
                       lambda mm, fn=fn: mm.group(1) + fn(prefix) + mm.group(3), text, flags=re.S)
     text = fill_christmas(rel, text, prefix)
+    if rel.as_posix() in amazon_config().get("guides", {}):
+        product_css = f'<link rel="stylesheet" href="{prefix}assets/product-boxes.css">'
+        if product_css not in text:
+            text = text.replace("</head>", product_css + "\n</head>", 1)
+    text = fill_amazon_products(rel, text)
     # Fonts: one family, swap
     text = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">', FONT_LINK, text)
     text = re.sub(r'<meta[^>]*name="theme-color"[^>]*>', '<meta name="theme-color" content="#17694b">', text)
@@ -575,6 +716,25 @@ def validate(rel: Path, text: str) -> list[str]:
             url = part.strip().split(" ")[0]
             if not (prefix_dir / url).resolve().exists():
                 errs.append(f"{rel}: missing image {url}")
+    if "YOUR" + "TAG" in text:
+        errs.append(f"{rel}: placeholder affiliate tag remains")
+    amazon_guide = amazon_config().get("guides", {}).get(rel.as_posix())
+    amazon_links = re.findall(r'<a\b[^>]*href="https?://(?:www\.)?amazon\.co\.uk[^"]*"[^>]*>', text)
+    if amazon_guide:
+        cfg = amazon_config()
+        if text.count('id="what-youll-need"') != 1:
+            errs.append(f"{rel}: expected one Amazon product box")
+        if "As an Amazon Associate I earn from qualifying purchases." not in text or "#ad" not in text:
+            errs.append(f"{rel}: missing Amazon affiliate disclosure")
+        if len(amazon_links) != len(amazon_guide["products"]):
+            errs.append(f"{rel}: unexpected number of Amazon product links")
+        for link, item in zip(amazon_links, amazon_guide["products"]):
+            expected = esc(f'https://www.amazon.co.uk/dp/{item["asin"]}?tag={cfg["tag"]}')
+            if f'href="{expected}"' not in link or 'rel="sponsored nofollow noopener"' not in link:
+                errs.append(f"{rel}: incorrect Amazon product link {link}")
+    elif amazon_links or "<!-- AMAZON PRODUCTS -->" in text:
+        errs.append(f"{rel}: Amazon product links on a page not configured for them")
+
     allowed = {p["id"] for p in partners_for_page(rel)}
     for p in approved_partners():
         present = partner_appears_on_page(p, text)
@@ -601,7 +761,11 @@ def main() -> int:
     for rel in iter_pages():
         path = ROOT / rel
         old = path.read_text(encoding="utf-8")
-        new = old if check_only else process(rel, old)
+        try:
+            new = old if check_only else process(rel, old)
+        except (ValueError, KeyError) as exc:
+            errors.append(f"{rel}: {exc}")
+            continue
         errors += validate(rel, new)
         if new != old:
             path.write_text(new, encoding="utf-8")

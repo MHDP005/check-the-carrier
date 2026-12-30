@@ -114,6 +114,12 @@ Approved partners are listed in `tools/site.json` under `"partners"`. The build 
 | --- | --- | --- | --- | --- |
 | GRIDCO | `north-east` | [Contact GRIDCO](https://gridcowastemanagement.com/contact) | `GRID005` | Covers Northumberland, Tyne and Wear, County Durham and Teesside. Customers mention the code when they get in touch. The partner introduction URL (`https://gridcowastemanagement.com/partners#referral`, fallback `/partners`) and [referral terms](https://gridcowastemanagement.com/partners/terms) are stored in `site.json` for the site owner; do not send householders to the partners rewards page, and do not publish commission amounts. |
 
+## Amazon product boxes
+
+Approved Amazon Associates UK product boxes are configured in tools/site.json under "amazon_associates". The tracking ID is checkmyskip-21. tools/build_site.py regenerates each box from this data and adds it to the configured guides only. To add a box, add the guide's path and its products under "guides", using the existing entries as examples.
+
+Keep the #ad label and "As an Amazon Associate I earn from qualifying purchases." visible. Do not add hand-written prices. The illustrations and styling match the approved preview; styling is in assets/product-boxes.css.
+
 ## Photos
 
 - Only photos whose licence allows commercial reuse (CC0, CC BY, CC BY-SA, Unsplash or Pexels licence). Download them into `assets/img/`; never hotlink.
