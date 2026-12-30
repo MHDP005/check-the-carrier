@@ -226,6 +226,15 @@
       "postcodes": "HP1–HP3",
       "region": "hertfordshire",
       "image": "hemel-hempstead"
+    },
+    {
+      "path": "areas/nottingham.html",
+      "name": "Nottingham",
+      "card_title": "Nottingham, Beeston and West Bridgford",
+      "blurb": "6 licence-checked firms, city and county tips, £303 council skips and free collections.",
+      "postcodes": "City and nearby county areas",
+      "region": "east-midlands",
+      "image": "nottingham"
     }
   ],
   "guides": [
@@ -1001,6 +1010,20 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Christmas_Tree_Disposal_point_by_Botanic_Gardens_Aarhus_Denmark.jpg",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "nottingham": {
+      "alt": "Nottingham Council House with its domed tower beside a large white Ferris wheel in Old Market Square",
+      "author": "Crashlanded",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:City_Center,_Nottingham.JPG",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
