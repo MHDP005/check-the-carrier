@@ -414,6 +414,14 @@
       "blurb": "Local Christmas tree collections and what to do with wrapping, packaging, fairy lights and leftovers.",
       "icon": "i-recycle",
       "image": "guide-christmas-trees"
+    },
+    {
+      "path": "guides/fly-tipping.html",
+      "name": "Fly-tipping",
+      "card_title": "Fly-tipping: your responsibilities and how to report it",
+      "blurb": "What counts as fly-tipping, your duty of care, current fines and how to report dumped waste.",
+      "icon": "i-shield",
+      "image": "guide-fly-tipping"
     }
   ],
   "images": {
@@ -1024,6 +1032,20 @@
       "licence": "CC BY-SA 3.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:City_Center,_Nottingham.JPG",
+      "source_name": "Wikimedia Commons",
+      "changes": "cropped and resized",
+      "widths": [
+        640,
+        1200
+      ],
+      "ratio": "3:2"
+    },
+    "guide-fly-tipping": {
+      "alt": "A large pile of household rubbish, bags, furniture and packaging dumped on a driveway in front of a house and garage in North London",
+      "author": "Jim Osley",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fly-tipping,_North_London_-_geograph.org.uk_-_3303091.jpg",
       "source_name": "Wikimedia Commons",
       "changes": "cropped and resized",
       "widths": [
