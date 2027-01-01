@@ -235,6 +235,15 @@
       "postcodes": "City and nearby county areas",
       "region": "east-midlands",
       "image": "nottingham"
+    },
+    {
+      "path": "areas/derby.html",
+      "name": "Derby",
+      "card_title": "Derby, Littleover, Mickleover and Chellaston",
+      "blurb": "6 licence-checked firms, Derby’s 28-day skip permit and Raynesway limits.",
+      "postcodes": "DE1, DE21–DE24",
+      "region": "east-midlands",
+      "image": "derby"
     }
   ],
   "guides": [
@@ -1053,7 +1062,8 @@
         1200
       ],
       "ratio": "3:2"
-    }
+    },
+    "derby": {"alt": "Derby Council House, a long red-brick building beside the River Derwent, with trees in the foreground", "author": "Aethonatic", "licence": "CC0", "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/", "source_url": "https://commons.wikimedia.org/wiki/File:Council_House,_Derby_-_11_July_2026.jpg", "source_name": "Wikimedia Commons", "changes": "cropped and resized", "widths": [640, 1200], "ratio": "3:2"}
   },
   "partners": [
     {
